@@ -1,0 +1,129 @@
+{
+  "workbook": "examples/sample-model.xlsx",
+  "totals": {
+    "sheets": 2,
+    "cells": 27,
+    "formulas": 8,
+    "numeric_cells": 6,
+    "text_cells": 12,
+    "error_cells": 1,
+    "hardcoded_numeric_candidates": 6,
+    "volatile_formula_count": 1,
+    "external_reference_count": 1
+  },
+  "external_link_parts": [],
+  "sheets": [
+    {
+      "name": "Inputs",
+      "state": "visible",
+      "used_range": "A1:B6",
+      "cell_count": 10,
+      "formula_count": 1,
+      "numeric_count": 3,
+      "text_count": 6,
+      "error_count": 0,
+      "top_formula_functions": [
+        [
+          "TODAY",
+          1
+        ]
+      ],
+      "formula_patterns": [
+        [
+          "TODAY()",
+          1
+        ]
+      ],
+      "hardcoded_numeric_candidates": [
+        {
+          "cell": "B2",
+          "reason": "numeric value without formula"
+        },
+        {
+          "cell": "B3",
+          "reason": "numeric value without formula"
+        },
+        {
+          "cell": "B4",
+          "reason": "numeric value without formula"
+        }
+      ],
+      "volatile_formulas": [
+        {
+          "cell": "B5",
+          "formula": "TODAY()",
+          "function": "TODAY"
+        }
+      ],
+      "external_references": [],
+      "error_cells_sample": []
+    },
+    {
+      "name": "Forecast",
+      "state": "visible",
+      "used_range": "A1:E5",
+      "cell_count": 17,
+      "formula_count": 7,
+      "numeric_count": 3,
+      "text_count": 6,
+      "error_count": 1,
+      "top_formula_functions": [],
+      "formula_patterns": [
+        [
+          "CELL*INPUTS!CELL",
+          3
+        ],
+        [
+          "CELL*(1+INPUTS!CELL)",
+          2
+        ],
+        [
+          "INPUTS!CELL",
+          1
+        ],
+        [
+          "'[OLD-BUDGET.XLSX]CELL'!CELL",
+          1
+        ]
+      ],
+      "hardcoded_numeric_candidates": [
+        {
+          "cell": "B1",
+          "reason": "numeric value without formula"
+        },
+        {
+          "cell": "C1",
+          "reason": "numeric value without formula"
+        },
+        {
+          "cell": "D1",
+          "reason": "numeric value without formula"
+        }
+      ],
+      "volatile_formulas": [],
+      "external_references": [
+        {
+          "cell": "B4",
+          "formula": "'[old-budget.xlsx]Sheet1'!A1"
+        }
+      ],
+      "error_cells_sample": [
+        {
+          "cell": "B5",
+          "value": "#DIV/0!"
+        }
+      ]
+    }
+  ],
+  "risk_level": "high",
+  "cleanup_plan": [
+    "Confirm workbook purpose, owner, and expected outputs before changing formulas.",
+    "Map sheets into inputs, calculations, outputs, and support tabs.",
+    "Resolve or document external links before handoff so the model is reproducible.",
+    "Review volatile formulas because they can slow recalculation and produce changing outputs.",
+    "Trace sampled error cells back to source formulas and inputs.",
+    "Label hardcoded numeric inputs and separate them from calculation areas.",
+    "Add a short change log and assumptions tab.",
+    "Create a cleaned copy, then automate only the repeatable import, refresh, and export steps."
+  ]
+}

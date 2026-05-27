@@ -1,0 +1,10 @@
+[project]
+name = "excel-model-audit-starter"
+version = "0.1.0"
+description = "Dependency-free Excel workbook audit and handoff reports"
+requires-python = ">=3.11"
+readme = "README.md"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
